@@ -1,0 +1,71 @@
+title: Santa's workshop
+subtitle: How a letter becomes a present under the tree
+
+groups:
+  post: { label: North Pole post office, props: { area: letters } }
+  workshop: { label: Workshop, props: { area: workshop } }
+  toys: { label: Toy benches, in: workshop, stage: 2 }
+  delivery: { label: Christmas Eve, props: { area: delivery } }
+  oversight: { label: Mrs Claus's office, props: { area: oversight } }
+  stables: { label: Stables, props: { area: support } }
+
+systems:
+  chimney-mail: { label: Chimney mail, in: post, stage: 1 }
+  post-box: { label: Post boxes, in: post, stage: 1 }
+  email: { label: Email, in: post, stage: 1, props: { status: trial } }
+  letter-reader: { label: Letter reader, description: Reads any handwriting, in: post, stage: 2 }
+
+  wish-list: { label: Wish list, shape: cylinder, in: workshop, stage: 1 }
+  wooden: { label: Wooden toys, description: 40 elves, in: toys }
+  soft: { label: Soft toys, description: 25 elves, in: toys }
+  gadgets: { label: Gadgets, description: 12 elves, badge: NEW, in: toys, props: { status: trial } }
+  wrapping: { label: Gift wrapping, in: workshop, stage: 3 }
+  sack: { label: The sack, description: Bigger inside, in: workshop, stage: 4 }
+
+  sleigh: { label: Sleigh, in: delivery, stage: 1 }
+  chimneys: { label: Chimneys, in: delivery, stage: 2 }
+  doors: { label: Magic keys, description: For homes with no chimney, in: delivery, stage: 2 }
+
+  nice-list: { label: Naughty or nice list, shape: cylinder, in: oversight }
+  quality: { label: Toy safety checks, in: oversight }
+  route-plan: { label: Route planner, in: oversight }
+
+  reindeer: { label: Reindeer, description: Nine on duty, in: stables }
+  carrots: { label: Carrot store, in: stables }
+
+flows:
+  - { from: chimney-mail, to: letter-reader }
+  - { from: post-box, to: letter-reader }
+  - { from: email, to: letter-reader, props: { status: trial } }
+  - { from: letter-reader, to: wish-list, label: Wishes }
+  - { from: wish-list, to: wooden }
+  - { from: wish-list, to: soft }
+  - { from: wish-list, to: gadgets, props: { status: trial } }
+  - { from: wooden, to: wrapping }
+  - { from: soft, to: wrapping }
+  - { from: gadgets, to: wrapping, props: { status: trial } }
+  - { from: wrapping, to: sack }
+  - { from: sack, to: sleigh, label: Presents }
+  - { from: sleigh, to: chimneys }
+  - { from: sleigh, to: doors }
+  - { from: nice-list, to: wish-list, kind: control, label: Approves }
+  - { from: quality, to: toys, kind: control }
+  - { from: route-plan, to: sleigh, kind: control }
+  - { from: reindeer, to: sleigh, kind: control, label: Pull }
+  - { from: carrots, to: reindeer }
+
+views:
+  overview:
+    direction: right
+    place:
+      - { where: { area: letters }, stage: 1 }
+      - { where: { area: workshop }, stage: 2 }
+      - { where: { area: delivery }, stage: 3 }
+      - { where: { area: oversight }, lane: -1 }
+      - { where: { area: support }, lane: 1 }
+    style:
+      - { where: { area: letters }, color: green }
+      - { where: { area: workshop }, color: red }
+      - { where: { area: delivery }, color: blue }
+      - { where: { status: trial }, dashed: true, legend: On trial this year }
+      - { where: { kind: control }, color: purple, legend: Instructions }

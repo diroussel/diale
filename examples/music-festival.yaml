@@ -1,0 +1,51 @@
+title: Music festival
+subtitle: From the field up to the fans
+
+groups:
+  site: { label: On site, stage: 1 }
+  control: { label: Festival control, stage: 2 }
+  channels: { label: Fans, stage: 3 }
+  crew: { label: Crew, lane: -1 }
+  partners: { label: Partners, lane: 1 }
+
+systems:
+  gates: { label: Gate scanners, in: site }
+  stages: { label: Stage microphones, in: site }
+  tills: { label: Food stall tills, in: site }
+  cameras: { label: Cameras, in: site }
+
+  ticketing: { label: Ticketing, in: control, stage: 1 }
+  mixer: { label: Live mixing desk, in: control, stage: 1 }
+  payments: { label: Payments, in: control, stage: 1 }
+  timetable: { label: Timetable, shape: cylinder, in: control, stage: 2 }
+  stream: { label: Live stream, in: control, stage: 2 }
+
+  app: { label: Festival app, in: channels }
+  screens: { label: Big screens, in: channels }
+  radio: { label: Radio, in: channels }
+
+  security: { label: Security team, in: crew }
+  medics: { label: First aid, in: crew }
+
+  bank: { label: Bank, in: partners }
+
+flows:
+  - { from: gates, to: ticketing }
+  - { from: stages, to: mixer }
+  - { from: cameras, to: mixer }
+  - { from: tills, to: payments }
+  - { from: mixer, to: stream }
+  - { from: ticketing, to: timetable }
+  - { from: timetable, to: app }
+  - { from: stream, to: screens }
+  - { from: stream, to: radio }
+  - { from: stream, to: app }
+  - { from: ticketing, to: security, label: Crowd size }
+  - { from: security, to: medics, bidirectional: true }
+  - { from: payments, to: bank, bidirectional: true, label: Settle }
+
+views:
+  overview:
+    direction: up
+    style:
+      - { where: { kind: data }, color: teal }

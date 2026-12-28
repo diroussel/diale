@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn"
+  },
+  "plugins": ["typescript", "unicorn", "import", "oxc"],
+  "ignorePatterns": ["dist/**"],
+  "rules": {
+    "unicorn/consistent-function-scoping": "off",
+    "oxc/no-map-spread": "off"
+  }
+}

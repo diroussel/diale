@@ -1,0 +1,57 @@
+title: Smart home
+subtitle: Sensors on the left, things that move on the right
+
+groups:
+  sensors: { label: Sensors, stage: 1 }
+  hub: { label: Hub under the stairs, stage: 2 }
+  devices: { label: Around the house, stage: 3 }
+  outside: { label: Outside services, lane: -1 }
+  people: { label: People, lane: 1 }
+
+systems:
+  motion: { label: Motion, description: Hall and landing, in: sensors }
+  thermometer: { label: Thermometers, description: One in each room, in: sensors }
+  doorbell: { label: Doorbell camera, in: sensors }
+  smart-meter: { label: Smart meter, in: sensors }
+
+  radio: { label: Radio bridge, description: [Zigbee, Matter], in: hub, stage: 1 }
+  rules: { label: Rules engine, description: If this then that, in: hub, stage: 2 }
+  history: { label: History, shape: cylinder, in: hub, stage: 2, lane: 1 }
+  scenes: { label: Scenes, description: Morning and movie night, in: hub, stage: 3 }
+
+  lights: { label: Lights, in: devices }
+  heating: { label: Heating, in: devices }
+  blinds: { label: Blinds, in: devices }
+  speaker: { label: Speakers, in: devices }
+
+  weather: { label: Weather forecast, in: outside }
+  tariff: { label: Energy prices, in: outside }
+  voice: { label: Voice assistant, in: outside, props: { cloud: true } }
+
+  phone: { label: Phone app, in: people }
+  panel: { label: Wall panel, in: people }
+
+flows:
+  - { from: motion, to: radio }
+  - { from: thermometer, to: radio }
+  - { from: doorbell, to: radio }
+  - { from: smart-meter, to: radio }
+  - { from: radio, to: rules, label: Events }
+  - { from: rules, to: history }
+  - { from: rules, to: scenes }
+  - { from: scenes, to: lights }
+  - { from: scenes, to: heating }
+  - { from: scenes, to: blinds }
+  - { from: scenes, to: speaker }
+  - { from: weather, to: rules }
+  - { from: tariff, to: rules }
+  - { from: voice, to: scenes, kind: control }
+  - { from: phone, to: scenes, kind: control }
+  - { from: panel, to: scenes, kind: control }
+  - { from: history, to: phone, label: Charts }
+
+views:
+  overview:
+    style:
+      - { where: { cloud: true }, dashed: true, legend: Runs in the cloud }
+      - { where: { kind: control }, color: blue, legend: Someone asks for a change }

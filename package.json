@@ -1,0 +1,75 @@
+{
+  "name": "diale",
+  "version": "0.1.0",
+  "description": "Diagram layout engine: tidy architecture diagrams from YAML, with one clear direction of flow.",
+  "keywords": [
+    "architecture",
+    "diagram",
+    "graph",
+    "layout",
+    "svg",
+    "yaml"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./routers/libavoid": {
+      "types": "./dist/routers/libavoid.d.ts",
+      "default": "./dist/routers/libavoid.js"
+    },
+    "./routers/msagl": {
+      "types": "./dist/routers/msagl.d.ts",
+      "default": "./dist/routers/msagl.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
+    "examples": "node scripts/render-examples.ts",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings",
+    "prepack": "pnpm build",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "webcola": "^3.4.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@msagl/core": "^1.1.28",
+    "@types/node": "^26.6.12",
+    "libavoid-js": "^0.5.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.100.0",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "@msagl/core": "^1.1.28",
+    "libavoid-js": "^0.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@msagl/core": {
+      "optional": true
+    },
+    "libavoid-js": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
