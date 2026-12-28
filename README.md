@@ -19,7 +19,17 @@ There are more pictures in [examples](examples).
 pnpm add diale libavoid-js
 ```
 
-Diale is an ES module. It needs Node 26 or later, or a current browser with a bundler such as Vite.
+Diale is an ES module. It needs Node 26 or later, or a current browser with a bundler such as Vite. The JavaScript in the package targets ES2025.
+
+The TypeScript source is in the package too. To have your bundler compile diale itself, for example to target older browsers, turn on the `source` condition. In Vite:
+
+```ts
+import { defaultClientConditions, defineConfig } from 'vite';
+
+export default defineConfig({
+  resolve: { conditions: ['source', ...defaultClientConditions] },
+});
+```
 
 ## Use
 
@@ -154,7 +164,13 @@ pnpm build       # writes dist
 pnpm examples    # draws the examples again
 ```
 
-Linting uses oxlint, and formatting uses oxfmt from the same project. The unit tests use Node's own test runner. `pnpm publish` builds `dist` first.
+Linting uses oxlint, and formatting uses oxfmt from the same project. The unit tests use Node's own test runner.
+
+## Publish
+
+1. Set the new version in `package.json`, then commit and push.
+2. Run `pnpm publish --dry-run` to go through every step except the upload.
+3. Run `pnpm publish`. It runs all the checks and builds `dist` first.
 
 ## Licence
 
